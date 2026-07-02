@@ -16,6 +16,16 @@ dnl     to configure the system for the local environment.
 AC_INIT([ooxml],[1.12])
 
 #--------------------------------------------------------------------
+# Remember whether the user gave --prefix on the command line, before
+# TEA_INIT and TEA_PREFIX get their hands on the variables. Needed to
+# fix up the exec_prefix after TEA_PREFIX (see below).
+#--------------------------------------------------------------------
+
+if test "${prefix}" != "NONE"; then
+    user_prefix=yes
+fi
+
+#--------------------------------------------------------------------
 # Call TEA_INIT as the first TEA_ macro to set up initial vars.
 # This will define a ${TEA_PLATFORM} variable == "unix" or "windows"
 # as well as PKG_LIB_FILE and PKG_STUB_LIB_FILE.
@@ -38,6 +48,19 @@ TEA_LOAD_TCLCONFIG
 #-----------------------------------------------------------------------
 
 TEA_PREFIX
+
+#-----------------------------------------------------------------------
+# When the user gave --prefix but not --exec-prefix, TEA_INIT sets
+# exec_prefix to the prefix but notes exec_prefix_default=yes, which
+# makes TEA_PREFIX overwrite it again with the exec prefix recorded in
+# tclConfig.sh - the package then installs into the Tcl tree no matter
+# what --prefix said (ticket 1a64a34982). Restore the user's choice.
+#-----------------------------------------------------------------------
+
+if test x"${user_prefix}" = x"yes" -a x"${exec_prefix_default}" = x"yes"; then
+    AC_MSG_NOTICE([--prefix given: overriding exec_prefix back to ${prefix}])
+    exec_prefix=$prefix
+fi
 
 #-----------------------------------------------------------------------
 # Specify the C source files to compile in TEA_ADD_SOURCES,

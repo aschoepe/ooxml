@@ -58,6 +58,15 @@ INSTALLING
         make test
         make install
 
+    By default this installs into the lib directory of the Tcl
+    installation found by configure (use --with-tcl to point it to the
+    tclConfig.sh of another Tcl), so that this tclsh finds the package
+    on its auto_path. To install into a different location use
+
+        ./configure --prefix /path/to/tree
+
+    which installs the package into /path/to/tree/lib/ooxml<version>.
+
 
 REPORTING BUGS
 

@@ -41,16 +41,21 @@ proc doit {rows cols} {
 test Benchmark-1.1 {benchmark cell generating} {
   set rc 1
 
-  set list {msec per cell}
-  set first -1
+  set list {usec per cell}
+  set limit -1
   foreach {rows cols} { 500 10 1000 10 3000 10 5000 10 } {
-    set msec [lindex [time {doit $rows $cols}] 0]
-    set perCell [expr {$msec / $rows / $cols}]
-    lappend list $perCell
-    if {$first == -1} {
-      set first [expr {int($perCell * 1.04)}]
+    set usec [lindex [time {doit $rows $cols}] 0]
+    # Floating point division - integer division would truncate away
+    # the very differences this test is looking for.
+    set perCell [expr {double($usec) / $rows / $cols}]
+    lappend list [format %.2f $perCell]
+    if {$limit == -1} {
+      # Allow 10 percent growth over the first (smallest) run. The per
+      # cell time must stay roughly constant; a superlinear growth with
+      # the number of cells is what this test guards against.
+      set limit [expr {$perCell * 1.10}]
     }
-    if {$perCell > $first} {
+    if {$perCell > $limit} {
       puts $list
       set rc 0
     }

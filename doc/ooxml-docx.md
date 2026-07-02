@@ -1079,5 +1079,10 @@ and is documented with the option. The allowed units are:
 # DEPENDENCIES
 
     Tcl >= 8.6.7
-    tclvfs::zip >= 1.4.2 (or Tcl 9)
     tdom >= 0.9.6
+
+Reading an existing .docx file (as template or for imports) uses the
+zlib command built into Tcl and needs no additional package. Only if
+an archive cannot be handled by the built-in reader, one of the
+optional fallback backends is used: the Tcl 9 zipfs, tcllib's
+zipfile::decode or tclvfs vfs::zip >= 1.0.4.

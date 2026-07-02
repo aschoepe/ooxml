@@ -13,3 +13,6 @@ doc/ECMA-376-3_5th_edition_december_2015.zip
 doc/ECMA-376-4_5th_edition_december_2016.zip
 examples/printArea.xlsx
 examples/testing.tcl
+docxtest_tmp/*
+doc/ooxml-docx.*
+doc/ooxml.*

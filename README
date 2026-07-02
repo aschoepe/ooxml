@@ -36,10 +36,11 @@ DEPENDENCIES
 
     Tcl >= 8.6.7
     tdom >= 0.9.0 (the docx writer requires tdom >= 0.9.6)
-    for reading xlsx:
-    tcllib module zipfile::decode
-    or tclvfs module vfs::zip >= 1.0.4
-    or Tcl 9 (zipfs)
+
+    Reading xlsx and docx files uses the zlib command built into Tcl
+    and needs no additional package. Optional fallback backends for
+    archives the built-in reader cannot handle: Tcl 9 zipfs, tcllib
+    zipfile::decode or tclvfs vfs::zip >= 1.0.4.
 
 GETTING THE CODE
 

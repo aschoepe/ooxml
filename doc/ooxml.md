@@ -961,5 +961,9 @@ Paper Size ID  Paper Size
 
     Tcl >= 8.6.7
     tdom >= 0.9.0
-    only for reading .xlsx files:
-    tcllib module zipfile::decode or tclvfs module vfs::zip >= 1.0.4 or Tcl 9 (zipfs)
+
+Reading .xlsx files uses the zlib command built into Tcl and needs no
+additional package. Only if an archive cannot be handled by the
+built-in reader (e.g. ZIP64), one of the optional fallback backends is
+used: the Tcl 9 zipfs, tcllib's zipfile::decode or tclvfs vfs::zip >=
+1.0.4.

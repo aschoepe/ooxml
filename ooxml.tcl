@@ -209,6 +209,9 @@ namespace eval ::ooxml {
   # Initialize to the empty string to determinate method on first usage of a
   # zip read function.
   variable zipAccessMethod {}
+  # Cache for the probed legacy zip backend (tcl9 zipfs, tcllib or tclvfs),
+  # used when the built-in zlib based reader cannot handle an archive.
+  variable zipLegacyMethod {}
 
   set defaults(path) {.}
 
@@ -998,24 +1001,157 @@ proc ::ooxml::Color { color } {
 # On first call, the zip access method is found and initialized
 #
 
-proc ::ooxml::ZipOpen {file} {
-  variable zipAccessMethod
+# Whether tcllib's zipfile::decode can actually decompress deflated
+# entries in this interpreter. It uses either the core [zlib inflate]
+# (when it considers the native zlib functions available) or the Trf
+# [zip] command. On installations where the native path is not taken and
+# the Trf 'zip' command is missing, getfile fails with
+# 'invalid command name "zip"'. Detect that so ZipOpen can fall back to
+# another zip backend (ticket 0da3bc4b65).
 
-  if {$zipAccessMethod eq {}} {
-    if {[package vsatisfies [package present Tcl] 9]} {
-      set zipAccessMethod tcl9
-      variable zipfs [zipfs root]
-    } elseif {![catch {package require zipfile::decode}]} {
-      set zipAccessMethod tcllib
-    } else {
-      # As Version 1.0.3 has serious bugs like returning empty data, require
-      # 1.0.4 and further
-      package require vfs::zip 1.0.4-
-      # Package available -> so use it
-      set zipAccessMethod vfs
-      variable zipfs {}
+proc ::ooxml::ZipfileDecodeUsable {} {
+  if {[info exists ::zipfile::decode::native_zip_functs]
+      && $::zipfile::decode::native_zip_functs} {
+    return 1
+  }
+  return [expr {[llength [info commands zip]] > 0}]
+}
+
+# Built-in zip reader based on the core zlib command (available since
+# Tcl 8.6). Locates the end of central directory record, parses the
+# central directory and decompresses single entries with [zlib inflate].
+# This needs no external package at all. Archives it cannot handle
+# (ZIP64, encrypted or exotically compressed entries) raise an error and
+# ZipOpen falls back to one of the legacy backends.
+
+proc ::ooxml::ZlibZipOpen {file} {
+  variable zlibfd
+  variable zlibcdir
+
+  set fd [open $file rb]
+  try {
+    # Locate the end of central directory record: last occurrence of
+    # its signature within the last 64k (max comment length) + 22 bytes.
+    seek $fd 0 end
+    set fsize [tell $fd]
+    if {$fsize < 22} {
+      error "file is too short to be a zip archive"
+    }
+    set rlen [expr {$fsize < 65558 ? $fsize : 65558}]
+    seek $fd [expr {$fsize - $rlen}]
+    set tail [read $fd $rlen]
+    set pos [string last "PK\x05\x06" $tail]
+    if {$pos < 0} {
+      error "end of central directory record not found"
+    }
+    binary scan $tail @${pos}x4susususuiuiu disk cddisk nrecsdisk nrecs cdsize cdoff
+    if {$nrecs == 0xFFFF || $cdsize == 0xFFFFFFFF || $cdoff == 0xFFFFFFFF} {
+      error "ZIP64 archives are not supported by the built-in zip reader"
+    }
+
+    # Read and parse the central directory.
+    seek $fd $cdoff
+    set cd [read $fd $cdsize]
+    set cdir [dict create]
+    set p 0
+    for {set i 0} {$i < $nrecs} {incr i} {
+      binary scan $cd @${p}a4x4susux4iuiuiusususux8iu \
+          sig flags method crc csize usize nlen elen clen offset
+      if {$sig ne "PK\x01\x02"} {
+        error "bad central directory entry"
+      }
+      if {$csize == 0xFFFFFFFF || $usize == 0xFFFFFFFF || $offset == 0xFFFFFFFF} {
+        error "ZIP64 archives are not supported by the built-in zip reader"
+      }
+      set raw [string range $cd [expr {$p + 46}] [expr {$p + 45 + $nlen}]]
+      if {$flags & 0x800} {
+        set name [encoding convertfrom utf-8 $raw]
+      } else {
+        set name [encoding convertfrom cp437 $raw]
+      }
+      dict set cdir $name [list flags $flags method $method \
+                               csize $csize usize $usize offset $offset]
+      incr p [expr {46 + $nlen + $elen + $clen}]
+    }
+  } on error {errMsg errOpts} {
+    close $fd
+    return -options $errOpts $errMsg
+  }
+  set zlibfd $fd
+  set zlibcdir $cdir
+}
+
+# Return the decompressed raw (binary) data of the given zip member.
+
+proc ::ooxml::ZlibZipGet {path} {
+  variable zlibfd
+  variable zlibcdir
+
+  set entry [dict get $zlibcdir $path]
+  if {[dict get $entry flags] & 1} {
+    error "zip member \"$path\" is encrypted"
+  }
+  if {[dict get $entry csize] == 0} {
+    return {}
+  }
+  # The sizes of the local file header name and extra fields may differ
+  # from those in the central directory - read them from the local header.
+  seek $zlibfd [dict get $entry offset]
+  set lh [read $zlibfd 30]
+  binary scan $lh a4x22susu sig nlen elen
+  if {$sig ne "PK\x03\x04"} {
+    error "bad local file header of zip member \"$path\""
+  }
+  seek $zlibfd [expr {$nlen + $elen}] current
+  set data [read $zlibfd [dict get $entry csize]]
+  switch -exact -- [dict get $entry method] {
+    0 {
+      return $data
+    }
+    8 {
+      return [zlib inflate $data [dict get $entry usize]]
+    }
+    default {
+      error "zip member \"$path\" uses unsupported compression method\
+             [dict get $entry method]"
     }
   }
+}
+
+proc ::ooxml::ZipOpen {file} {
+  variable zipAccessMethod
+  variable zipLegacyMethod
+
+  # Prefer the built-in reader based on the core zlib command. Fall back
+  # to a legacy backend for archives it cannot handle.
+  if {[llength [info commands zlib]]} {
+    if {![catch {ZlibZipOpen $file} zlibErr]} {
+      set zipAccessMethod zlib
+      return
+    }
+  } else {
+    set zlibErr {no zlib command available}
+  }
+
+  if {$zipLegacyMethod eq {}} {
+    if {[package vsatisfies [package present Tcl] 9]} {
+      set zipLegacyMethod tcl9
+      variable zipfs [zipfs root]
+    } elseif {![catch {package require zipfile::decode}] && [ooxml::ZipfileDecodeUsable]} {
+      set zipLegacyMethod tcllib
+    } elseif {![catch {package require vfs::zip 1.0.4-}]} {
+      # As Version 1.0.3 has serious bugs like returning empty data, require
+      # 1.0.4 and further
+      set zipLegacyMethod vfs
+      variable zipfs {}
+    } else {
+      return -code error "ooxml: cannot read \"$file\": $zlibErr; and no\
+          fallback zip backend is available (tcl9 zipfs, tclvfs\
+          vfs::zip >= 1.0.4 or a tcllib whose zipfile::decode can\
+          decompress with the native zlib functions)"
+    }
+  }
+  set zipAccessMethod $zipLegacyMethod
   switch -exact -- $zipAccessMethod {
     tcl9 {
       variable mnt [zipfs mount $file xlsx]
@@ -1032,6 +1168,15 @@ proc ::ooxml::ZipOpen {file} {
 
 proc ::ooxml::ZipMembers {} {
   switch -exact -- $::ooxml::zipAccessMethod {
+    zlib {
+      set files {}
+      foreach name [dict keys $::ooxml::zlibcdir] {
+        # skip directory entries
+        if {[string index $name end] eq {/}} continue
+        lappend files $name
+      }
+      return $files
+    }
     tcllib {
       return [::zipfile::decode::files $::ooxml::zipdesc]
     }
@@ -1056,6 +1201,9 @@ proc ::ooxml::ZipMembers {} {
 
 proc ::ooxml::ZipReadBinaryFile {path} {
   switch -exact -- $::ooxml::zipAccessMethod {
+    zlib {
+      return [ZlibZipGet $path]
+    }
     tcllib {
       return [::zipfile::decode::getfile $::ooxml::zipdesc $path]
     }
@@ -1080,6 +1228,14 @@ proc ::ooxml::ZipReadParse {file} {
   variable zipAccessMethod
 
   switch -exact -- $zipAccessMethod {
+    zlib {
+      variable zlibcdir
+      if {![dict exists $zlibcdir $file]} {
+        # File not found is ok - return empty string
+        return
+      }
+      set filedata [encoding convertfrom utf-8 [ZlibZipGet $file]]
+    }
     tcllib {
       variable zipdesc
       try {
@@ -1128,6 +1284,12 @@ proc ::ooxml::ZipClose {} {
   variable zipAccessMethod
 
   switch -exact -- $zipAccessMethod {
+    zlib {
+      variable zlibfd
+      variable zlibcdir
+      close $zlibfd
+      unset zlibfd zlibcdir
+    }
     tcl9 {
       variable mnt
       zipfs unmount $mnt

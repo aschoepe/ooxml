@@ -13,7 +13,7 @@ dnl     to configure the system for the local environment.
 # so that we create the export library with the dll.
 #-----------------------------------------------------------------------
 
-AC_INIT([ooxml],[1.12])
+AC_INIT([ooxml],[1.13])
 
 #--------------------------------------------------------------------
 # Remember whether the user gave --prefix on the command line, before

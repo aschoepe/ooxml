@@ -5,28 +5,41 @@
     This directory contains a freely distributable pure tcl extension called ooxml.
 
 
-SYSNOPSIS
+SYNOPSIS
 
-    Read and Write Office Open XML "XLSX" since Excel 2007
+    Read and write Office Open XML "XLSX" spreadsheets (since Excel 2007) and
+    create Office Open XML "DOCX" word processing documents.
 
-    This package contains several commands to edit Excel files. The three most important
-    are the following three:
+    Spreadsheets (package ooxml)
 
-        Importing Excel files into a Tcl array with ::ooxml::xl_read,
-        export Tcl data to an Excel file with ::ooxml::xl_write and
-        export Tcl tablelist to an Excel file with ::ooxml::tablelist_to_xl.
+        This package contains several commands to edit Excel files. The three
+        most important are the following three:
 
-    For information on how to use these commands, see the examples and the man-page
-    at https://fossil.sowaswie.de/ooxml.
-    
+            Import Excel files into a Tcl array with ::ooxml::xl_read,
+            export Tcl data to an Excel file with ::ooxml::xl_write and
+            export a Tcl tablelist to an Excel file with ::ooxml::tablelist_to_xl.
+
+    Word processing documents (package ooxml::docx)
+
+        Create ECMA-376 WordprocessingML documents readable by Microsoft Word
+        and LibreOffice. Documents are built from scratch or from an existing
+        .docx template with ::ooxml::docx::docx. The objects have methods to
+        add and style paragraphs, tables, images, headers and footers,
+        footnotes, comments, fields, hyperlinks, lists, textboxes and math
+        formulas (OMML).
+
+    For information on how to use these commands, see the examples and the
+    man-pages at https://fossil.sowaswie.de/ooxml.
+
 
 DEPENDENCIES
 
     Tcl >= 8.6.7
-    tdom >= 0.9.0
-    for reading:
+    tdom >= 0.9.0 (the docx writer requires tdom >= 0.9.6)
+    for reading xlsx:
     tcllib module zipfile::decode
     or tclvfs module vfs::zip >= 1.0.4
+    or Tcl 9 (zipfs)
 
 GETTING THE CODE
 
@@ -37,7 +50,7 @@ GETTING THE CODE
 INSTALLING
 
     Simply extract the download ooxml-<version>.zip into your Tcl library path.
-    
+
     Since ooxml is TEA-compatible you should be able to do
 
         ./configure
@@ -55,5 +68,6 @@ REPORTING BUGS
 HISTORY
 
     ooxml was started by Alexander Schoepe (fossil@sowaswie.de)
-    and improved with contributions by Rolf Ade (rolf@pointsman.de).
-
+    and improved with contributions by Rolf Ade (rolf@pointsman.de),
+    Harald Oehlmann and Miguel Bañón. The docx subsystem was developed
+    by Rolf Ade with contributions by Miguel Bañón.

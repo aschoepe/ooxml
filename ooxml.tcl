@@ -951,6 +951,21 @@ proc ::ooxml::arrayDeleteSheet { array sheetId args } {
     }
     if {$removed} {
       set a(sheets) [lrange $a(sheets) 0 end-1]
+      # Keep the active tab of the workbook view pointing to the same
+      # worksheet (or at least to a valid one) after the removal.
+      if {[info exists a(view)] && [dict exists $a(view) activetab]} {
+        set activetab [dict get $a(view) activetab]
+        if {[string is integer -strict $activetab]} {
+          if {$activetab > $removeSheet} {
+            incr activetab -1
+          }
+          set maxtab [expr {[llength $a(sheets)] - 1}]
+          if {$activetab > $maxtab} {
+            set activetab $maxtab
+          }
+          dict set a(view) activetab $activetab
+        }
+      }
     }
   }
 }
@@ -3385,7 +3400,7 @@ oo::class create ooxml::xl_write {
               lappend options -style $a($sheet,s,$row,$col)
             }
             if {[info exists a($sheet,l,$row,$col)]} {
-              lappend options -hyperlink [dict get $a($sheet,l,$row,$col) u]
+              lappend options -hyperlink [dict get $a($sheet,l,$row,$col) l]
               if {[dict exists $a($sheet,l,$row,$col) t] && [string trim [dict get $a($sheet,l,$row,$col) t]] ne {}} {
                 lappend options -tooltip [dict get $a($sheet,l,$row,$col) t]
               }
@@ -4420,7 +4435,10 @@ oo::class create ooxml::xl_write {
         foreach {n v} [array get view] {
           switch -- $n {
             activetab {
-              if {$v ni $obj(sheets)} {
+              # activeTab is a zero based tab index - valid values are
+              # 0 up to the number of worksheets minus 1. An out of
+              # range value makes Excel treat the file as corrupted.
+              if {![string is integer -strict $v] || $v < 0 || $v >= $obj(sheets)} {
                 set v 0
               }
               lappend attr activeTab $v

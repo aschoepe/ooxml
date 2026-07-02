@@ -131,10 +131,10 @@ release: archive
 	@echo "Publish them with: make publish"
 
 publish:
-	fossil uv add uv/$(PACKAGE_NAME)$(PACKAGE_VERSION).zip
-	fossil uv add uv/$(PACKAGE_NAME)$(PACKAGE_VERSION).tar.gz
-	fossil uv add uv/$(PACKAGE_NAME)$(PACKAGE_VERSION)-src.tar.gz
-	fossil uv add uv/download.html
+	fossil uv add uv/$(PACKAGE_NAME)$(PACKAGE_VERSION).zip --as $(PACKAGE_NAME)$(PACKAGE_VERSION).zip
+	fossil uv add uv/$(PACKAGE_NAME)$(PACKAGE_VERSION).tar.gz --as $(PACKAGE_NAME)$(PACKAGE_VERSION).tar.gz
+	fossil uv add uv/$(PACKAGE_NAME)$(PACKAGE_VERSION)-src.tar.gz --as $(PACKAGE_NAME)$(PACKAGE_VERSION)-src.tar.gz
+	fossil uv add uv/download.html --as download.html
 	fossil uv sync
 	fossil uv list
 

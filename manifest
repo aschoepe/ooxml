@@ -1,14 +1,14 @@
-C Version-1.12
-D 2026-07-02T19:53:27.266
+C make\spublish:\supload\sthe\srelease\sartifacts\swith\splain\snames\svia\sfossil\suv\sadd\s--as,\sso\sthey\sno\slonger\sland\sunder\sa\suv/\sprefix\sin\sthe\sunversioned\snamespace.
+D 2026-07-02T20:06:04.072
 F .fossil-settings/ignore-glob 90b386b45cfd67b7b1018be7f869f05722caa0a7c001b53d0adde95b864d8baf
 F .fossil-settings/manifest 4598ba9e1e19cdadf19aa4881b2cb5a74fe4813ceea9bfe7e2fe382904cd14fe
 F .fossil-settings/manifest.no-warn a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a
 F .gitattributes 9973c70e220d7b30212ae7a21a18d04f7af8d2e7446359c6b5a0ded1a1c7d502
-F Makefile.in 709241fa813249b27c29be0d99fd31c4619d8ec8604863e9b8379fab30ed28dd
+F Makefile.in 8d5e0e0dca70333286cf5135a558435700773e1a9b9470fd7a740cdbfeb2fe34
 F README 81703a45757eb895d92db6ff4c917920690191dca97ad2fdb550cb4253946013
 F aclocal.m4 f416a9740ff524cbf7b8eaee5298836b095a4c34d9910d3d7d988ddd776e1d27
 F claude/skills/ooxml/SKILL.md d8cdc8c3ed0b27ed2832ea56b5458b34795ee4278183ffd91c277da5530da11c
-F configure 579152fb4b40872a1f8a79feb58fe5ebdc3308c50f68b298006da2b54d714b6e x
+F configure 7f034ad5332a2d739ea768bea61989f5d5c8b5f640f9c5cd73d17f863d6d9e44 x
 F configure.ac 6fa73526d00225ae18e0e7fe0807169fa98f55726e46833edad86d345905a19a
 F doc/main.css 4b090f665ce2463a4213fe7625caf13d671674e985fafa06fd7bf41cd5d92cbb
 F doc/ooxml-default.html 501e4a9e055ec2eba462c40b5882dfbd6b84a636938036898ff968a4c2381cca
@@ -135,11 +135,8 @@ F tools/xmltotdom.tcl 2f99796ee54518a1166e216e976e6b63ccd8a38773bf5e6821bcdd4a39
 F tools/xmltotdomnodecmd.tcl 4fcd7f81e031596d3eb380cb0c95b003457d70f10c688d4b2875ba602ed690ba x
 F uv/min-download.html 3f433be823b4caea9f81be7d618eaa05585b30129af73b728497bca29ccee847
 F uv/template-download.html e2d57ca4804a4e02a688779f9b1e4a1bebe865de508e45f68fff773a52341728
-P 54bac3b85cbb719fe64c1c1d9e6696255703df9fe56aedc81a5dc1d4a8cc1d37
-R 9c7c02ff613ac7d7b75c62907f4a4ee5
-T +bgcolor * #fea5f4
-T +sym-release *
-T +sym-version-1.12 *
+P 9841d9431e60ec98024ea05903465b152c3a1393107bf217bf68f5689e9800b2
+R 797974d5ebde91620c5cf6f1573ba200
 U alex
-Z 90f328c70bb757b23b8e07442270f037
+Z 2dfa23ee5403b50947f663713994a82f
 # Remove this line to create a well-formed Fossil manifest.

@@ -1,5 +1,5 @@
-C Fixed\sthe\sactiveTab\shandling:\sthe\sbookViews\sguard\sin\swrite\scompared\sthe\szero\sbased\stab\sindex\sagainst\sthe\ssheet\scount\sas\sa\sone-element\slist,\sresetting\severy\svalid\svalue\sto\s0\swhile\sletting\sthe\sone\sinvalid\svalue\s(activeTab\s==\ssheet\scount)\sthrough\s-\swhich\sis\swhat\scorrupted\sfiles\safter\sarrayDeleteSheet\s+\spresetsheets\s(ticket\s[3933595861]).\sNow\sclamp\sto\sthe\svalid\srange.\sarrayDeleteSheet\skeeps\sthe\sactive\stab\spointing\sto\sthe\ssame\ssheet.\sAlso\sfixed\spresetsheets\serroring\sout\son\sworkbooks\swith\shyperlinks\s(wrong\sdict\skey).
-D 2026-07-02T21:36:18.591
+C Added\sregression\stests\sfor\sthe\sactiveTab\shandling\sand\sthe\spresetsheets\shyperlink\stransfer\s(ticket\s[3933595861]).
+D 2026-07-02T21:39:00.138
 F .fossil-settings/ignore-glob 33bdb1e9e22c8e4d0253b2e6938a216b0538178bb8df9046e0e4c9f2f12ca303
 F .fossil-settings/manifest 4598ba9e1e19cdadf19aa4881b2cb5a74fe4813ceea9bfe7e2fe382904cd14fe
 F .fossil-settings/manifest.no-warn a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a
@@ -96,6 +96,7 @@ F tests/xlsx-namedfmts.test a256cebeef32996f0280a3071b941a961d7dbca9e709945394b4
 F tests/xlsx-printarea.test b786b6320be430c00225650963596bee80b66e0fcf968d261d9283fefe8648c8
 F tests/xlsx-readerror.test 28d07b6f22f1ac0d9fdd4bdcfc9161afd716d87f5e0a62a76403de3d36577e5c
 F tests/xlsx-simple.test 88cd5283edd5564ff0c5f41104f463267171c188f273e9b210f3a533649daf15
+F tests/xlsx-view.test 604e4cbee249e582d4f7335c8268e382f186a09fcd0cc32faa7ba769a20d13fd
 F tools/BUILD-PACKAGE.md bc872ea7feb65e9bd7646ebdaba4672ab6ce5c5ab49ae12e33904d24098ad72b
 F tools/archive.sh 6a12348fecee9545a649666821da016bb47b503e633605d902daa5dbfcc09a33 x
 F tools/createTypeCode.tcl 1ac80b06e3269290f05065e055c1a449bcb177dbf6c1acec21331a0461faba06 x
@@ -135,8 +136,8 @@ F tools/xmltotdom.tcl 2f99796ee54518a1166e216e976e6b63ccd8a38773bf5e6821bcdd4a39
 F tools/xmltotdomnodecmd.tcl 4fcd7f81e031596d3eb380cb0c95b003457d70f10c688d4b2875ba602ed690ba x
 F uv/min-download.html 3f433be823b4caea9f81be7d618eaa05585b30129af73b728497bca29ccee847
 F uv/template-download.html e2d57ca4804a4e02a688779f9b1e4a1bebe865de508e45f68fff773a52341728
-P 0f3a071c7665f8ac8829c42d9df3bdfa9f2f65820680677b9108658b56112894
-R d134d81228a17fe06d32ca717ce28a1d
+P 7fc8da3ca2e5e62bcc261a720d6fbb1c70e002233afaf76ed252c0078d06241b
+R 094deda1d3c3627016f34566fe6c2b75
 U alex
-Z 73667c023da29c85a70a024575b7fbec
+Z c1530da22360eafc86f885f1dcdafd61
 # Remove this line to create a well-formed Fossil manifest.

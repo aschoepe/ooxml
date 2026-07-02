@@ -1,8 +1,22 @@
 #!/bin/sh
 
+set -e
+
+if [ $# -lt 3 ]; then
+    echo "usage: $0 PACKAGE_NAME PACKAGE_VERSION PKG_TCL_SOURCES" >&2
+    echo "intended to be called via 'make release' (or 'make archive')" >&2
+    exit 1
+fi
+
+# CDPATH would make cd print the target directory
+unset CDPATH
+
 PACKAGE_NAME=$1
 PACKAGE_VERSION=$2
-PKG_TCL_SOURCES=$3
+# all remaining arguments are the Tcl source files, whether the caller
+# passed them as one quoted list or as individual words
+shift 2
+PKG_TCL_SOURCES="$@"
 
 # ignore AppleDouble files
 # macOS 10.4

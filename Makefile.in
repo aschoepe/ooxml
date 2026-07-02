@@ -61,7 +61,24 @@ HAVE_PANDOC	= @HAVE_PANDOC@
 # Start of user-definable TARGETS section
 #========================================================================
 
-manifest.txt: manifest manifest.uuid tools/mkversion.tcl
+# Keep the generated build files in sync with their templates, so that
+# e.g. a version bump in configure.ac propagates automatically before
+# any target is built (GNU make re-executes itself after remaking the
+# Makefile).
+
+configure: configure.ac
+	autoconf
+
+config.status: configure
+	./config.status --recheck
+
+Makefile: Makefile.in config.status
+	./config.status Makefile
+
+pkgIndex.tcl: pkgIndex.tcl.in config.status
+	./config.status pkgIndex.tcl
+
+manifest.txt: manifest manifest.uuid tools/mkversion.tcl configure.ac
 	$(TCLSH) tools/mkversion.tcl > $@
 
 havepandoc:
@@ -104,8 +121,22 @@ test:
 	$(TCLSH) `@CYGPATH@ $(srcdir)/tests/all.tcl` $(TESTFLAGS) \
 	  -load "package ifneeded ${PACKAGE_NAME} ${PACKAGE_VERSION} [list source [file join `@CYGPATH@ $(srcdir)` $(PACKAGE_NAME).tcl]]"
 
-archive:
+archive: manifest.txt pkgIndex.tcl
 	sh tools/archive.sh @PACKAGE_NAME@ @PACKAGE_VERSION@ $(PKG_TCL_SOURCES)
+
+release: archive
+	@echo ""
+	@echo "Release packages for $(PACKAGE_NAME) $(PACKAGE_VERSION) created in uv/:"
+	@ls -l uv/$(PACKAGE_NAME)$(PACKAGE_VERSION)*.zip uv/$(PACKAGE_NAME)$(PACKAGE_VERSION)*.tar.gz
+	@echo "Publish them with: make publish"
+
+publish:
+	fossil uv add uv/$(PACKAGE_NAME)$(PACKAGE_VERSION).zip
+	fossil uv add uv/$(PACKAGE_NAME)$(PACKAGE_VERSION).tar.gz
+	fossil uv add uv/$(PACKAGE_NAME)$(PACKAGE_VERSION)-src.tar.gz
+	fossil uv add uv/download.html
+	fossil uv sync
+	fossil uv list
 
 clean:
 	-test -z "$(CLEANFILES)" || rm -f $(CLEANFILES)
@@ -116,4 +147,4 @@ distclean: clean
 	-rm -rf autom4te.cache
 	-rm -f config.cache config.log config.status
 
-.PHONY: install test clean distclean
+.PHONY: install test archive release publish clean distclean

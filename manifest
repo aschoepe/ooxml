@@ -1,5 +1,5 @@
-C pageSetup:\sadd\scorrectly\sspelled\s-horizontalDpi\sand\s-paperWidth\s(emitting\sspec-valid\sattributes)\snext\sto\sthe\smisspelled\saliases,\swhich\sare\skept\sfor\sbackward\scompatibility\sbut\sdropped\sfrom\sthe\sdocs.\sReading\srecognizes\sboth\sspellings.
-D 2026-07-02T19:49:34.480
+C Version-1.12
+D 2026-07-02T19:53:27.266
 F .fossil-settings/ignore-glob 90b386b45cfd67b7b1018be7f869f05722caa0a7c001b53d0adde95b864d8baf
 F .fossil-settings/manifest 4598ba9e1e19cdadf19aa4881b2cb5a74fe4813ceea9bfe7e2fe382904cd14fe
 F .fossil-settings/manifest.no-warn a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a
@@ -9,7 +9,7 @@ F README 81703a45757eb895d92db6ff4c917920690191dca97ad2fdb550cb4253946013
 F aclocal.m4 f416a9740ff524cbf7b8eaee5298836b095a4c34d9910d3d7d988ddd776e1d27
 F claude/skills/ooxml/SKILL.md d8cdc8c3ed0b27ed2832ea56b5458b34795ee4278183ffd91c277da5530da11c
 F configure 579152fb4b40872a1f8a79feb58fe5ebdc3308c50f68b298006da2b54d714b6e x
-F configure.ac d9c511b59cc82626df93c11cdb63d3a347baf20fbc43f04e7ec08919de5cc170
+F configure.ac 6fa73526d00225ae18e0e7fe0807169fa98f55726e46833edad86d345905a19a
 F doc/main.css 4b090f665ce2463a4213fe7625caf13d671674e985fafa06fd7bf41cd5d92cbb
 F doc/ooxml-default.html 501e4a9e055ec2eba462c40b5882dfbd6b84a636938036898ff968a4c2381cca
 F doc/ooxml-docx-dev.md 456ae2a9c147597f7e0962b0ee15aa285093f111b870064faec31cecb54c5124
@@ -52,7 +52,7 @@ F ooxml-docx-lib.tcl 27d46e7d6f53f7026a748f9efff2d03cb0e6fe4f8fc1829556db9a9601f
 F ooxml-docx-math.tcl c1eccd73c7cd71c1e800fd09caf0ab14067ea58be69687909c13c543e53c26c8
 F ooxml-docx.tcl 9a299972cbc0f225634f4f90e85c9fa8cc812146039b9fd6842d9c637024d224
 F ooxml.code-workspace d7e95db5f18683291a3c38296e5e1926aa4011244e2c953ea81f86c702cf821a
-F ooxml.tcl faccfd2e40be18fe7e7ab3d44dfdb771b1cff03cd95c81d7a1c3651614e03185
+F ooxml.tcl c6123fd72b0765b24ef9e4dad3ef1afa4bcce9e508c4af71300f879697bc1946
 F pkgIndex.tcl.in c2fdcf3bca389bef6d9c349842f102ce228a17703dbf9691001815f7e555c43f
 F tclconfig/ChangeLog 5afc872331b2b8e3ecfdbd0e8222da460b071c2f815080e47e0a1f6c49843a7f
 F tclconfig/README.txt 8285d9bad9933ad1ca9fd89398e7f22bea1b96dc68fb3d1536d0b3922725b21d
@@ -135,8 +135,11 @@ F tools/xmltotdom.tcl 2f99796ee54518a1166e216e976e6b63ccd8a38773bf5e6821bcdd4a39
 F tools/xmltotdomnodecmd.tcl 4fcd7f81e031596d3eb380cb0c95b003457d70f10c688d4b2875ba602ed690ba x
 F uv/min-download.html 3f433be823b4caea9f81be7d618eaa05585b30129af73b728497bca29ccee847
 F uv/template-download.html e2d57ca4804a4e02a688779f9b1e4a1bebe865de508e45f68fff773a52341728
-P 4c679e4c2f3d976e555ffd3263a85c7eb2267474c19065f0b87c70cdf591c1dc
-R 495f716002c45f407ba4a53086fed886
+P 54bac3b85cbb719fe64c1c1d9e6696255703df9fe56aedc81a5dc1d4a8cc1d37
+R 9c7c02ff613ac7d7b75c62907f4a4ee5
+T +bgcolor * #fea5f4
+T +sym-release *
+T +sym-version-1.12 *
 U alex
-Z 9e6a0f0cf072794e0eb16b0d187aa564
+Z 90f328c70bb757b23b8e07442270f037
 # Remove this line to create a well-formed Fossil manifest.

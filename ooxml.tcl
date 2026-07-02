@@ -1802,7 +1802,7 @@ proc ::ooxml::xl_read { file args } {
       if {!$opts(valuesonly)} {
         foreach node [$root selectNodes /M:worksheet/M:pageSetup] {
           foreach n [$node attributeNames] {
-            if {$n in {blackAndWhite cellComments copies draft errors firstPageNumber fitToHeight fitToWidth horziontalDpi orientation pageOrder paperHeight paperSize paperWide scale useFirstPageNumber verticalDpi}} {
+            if {$n in {blackAndWhite cellComments copies draft errors firstPageNumber fitToHeight fitToWidth horziontalDpi horizontalDpi orientation pageOrder paperHeight paperSize paperWide paperWidth scale useFirstPageNumber verticalDpi}} {
               dict set wb($sheet,pageSetup) -$n [$node @$n]
             }
           }
@@ -3370,11 +3370,13 @@ oo::class create ooxml::xl_write {
       -fitToHeight
       -fitToWidth
       -horziontalDpi
+      -horizontalDpi
       -orientation
       -pageOrder
       -paperHeight
       -paperSize
       -paperWide
+      -paperWidth
       -scale
       -useFirstPageNumber
       -verticalDpi
@@ -3409,6 +3411,7 @@ oo::class create ooxml::xl_write {
             -fitToHeight -
             -fitToWidth -
             -horziontalDpi -
+            -horizontalDpi -
             -scale -
             -verticalDpi {
               # xsd unsignedInt
@@ -3436,7 +3439,8 @@ oo::class create ooxml::xl_write {
               }
             }
             -paperHeight -
-            -paperWide {
+            -paperWide -
+            -paperWidth {
               if {![regexp {[0-9]+(\.[0-9]+)?(mm|cm|in|pt|pc|pi)} $value]} {
                 error "invalid value '$value' for the $opt option:\
                        must match the regular expresion \[0-9\]+(\\.\[0-9\]+)?(mm|cm|in|pt|pc|pi)"      

@@ -494,9 +494,8 @@ following methods:
         -fitToWidth integer: Number of horizontal pages to fit on.
         Default: 1.
 
-        -horziontalDpi integer: Horizontal print resolution of the
-        device. Default: 600. (The option name follows the attribute
-        spelling used by the implementation.)
+        -horizontalDpi integer: Horizontal print resolution of the
+        device. Default: 600.
 
         -orientation (default|portrait|landscape): Orientation of the
         page. Default: default.
@@ -508,11 +507,11 @@ following methods:
         immediately followed by a unit identifier (as 297mm or 11in).
         No default.
 
-        -paperWide width: Width of custom paper as a number
+        -paperWidth width: Width of custom paper as a number
         immediately followed by a unit identifier (as 210mm or
         8.5in). No default.
 
-        The specification says that when -paperHeight and -paperWide
+        The specification says that when -paperHeight and -paperWidth
         are specified, the rendering application shall ignore
         -paperSize.
 

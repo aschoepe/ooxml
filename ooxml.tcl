@@ -1124,7 +1124,16 @@ proc ::ooxml::ZlibZipGet {path} {
       return $data
     }
     8 {
-      return [zlib inflate $data [dict get $entry usize]]
+      # The optional buffer size hint of [zlib inflate] must be within
+      # 16 and 65536 - the buffer still grows as needed beyond the
+      # hint, so cap it (ticket a308a654f0).
+      set hint [dict get $entry usize]
+      if {$hint > 65536} {
+        set hint 65536
+      } elseif {$hint < 16} {
+        set hint 16
+      }
+      return [zlib inflate $data $hint]
     }
     default {
       error "zip member \"$path\" uses unsupported compression method\

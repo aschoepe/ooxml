@@ -4898,7 +4898,7 @@ proc ::ooxml::build-info { {cmd {}} } {
   }
 }
 
-package provide ooxml 1.13
+package provide ooxml 1.13.1
 
 set ::ooxml::pkgPath [file dirname [info script]]
 

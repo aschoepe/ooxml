@@ -1,5 +1,5 @@
-C Version-1.13.1
-D 2026-07-03T07:54:55.352
+C Create\snew\sbranch\snamed\s"stevel_fixes"
+D 2026-07-22T05:21:34.064
 F .fossil-settings/ignore-glob 33bdb1e9e22c8e4d0253b2e6938a216b0538178bb8df9046e0e4c9f2f12ca303
 F .fossil-settings/manifest 4598ba9e1e19cdadf19aa4881b2cb5a74fe4813ceea9bfe7e2fe382904cd14fe
 F .fossil-settings/manifest.no-warn a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a
@@ -137,11 +137,13 @@ F tools/xmltotdom.tcl 2f99796ee54518a1166e216e976e6b63ccd8a38773bf5e6821bcdd4a39
 F tools/xmltotdomnodecmd.tcl 4fcd7f81e031596d3eb380cb0c95b003457d70f10c688d4b2875ba602ed690ba x
 F uv/min-download.html 3f433be823b4caea9f81be7d618eaa05585b30129af73b728497bca29ccee847
 F uv/template-download.html e2d57ca4804a4e02a688779f9b1e4a1bebe865de508e45f68fff773a52341728
-P 6eda274d5f641b908fd85ddbdde1738d34f5d478a9443359d8c43f68d1441631
+P 8f9305b374703d5698eca1f89d7ad9a7ec6ed0807da172fd3f11d30a4cdb1190
 R fbdf2cbda53c33b9e3254eb84df2c261
-T +bgcolor * #fea5f4
-T +sym-release *
-T +sym-version-1.13.1 *
-U alex
-Z 3efe4712538c778f164928193ba5f82f
+T *branch * stevel_fixes
+T *sym-stevel_fixes *
+T -sym-release *
+T -sym-trunk *
+T -sym-version-1.13.1 *
+U steve
+Z 119dc3239f4c960b238e8ff822184d6b
 # Remove this line to create a well-formed Fossil manifest.

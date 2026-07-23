@@ -29,7 +29,7 @@ ooxml::xl_read [file join [file dir [info script]] test_sheet1_xml_missing.xlsx]
 if {[package vsatisfies [package present Tcl] 9]} {
 test readerrorxlsx-3 {Error out as the file xl/worksheets/sheet1.xml is no utf8} -body {
 ooxml::xl_read [file join [file dir [info script]] test_sheet1_xml_no_utf8.xlsx]
-} -returnCodes error -match glob -result "*invalid or incomplete multibyte or wide character"
+} -returnCodes error -match glob -result "*unexpected byte sequence*"
 }
 
 test readerrorxlsx-4 {Error out as the file xl/worksheets/sheet1.xml is no xml} -body {

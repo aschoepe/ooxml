@@ -168,8 +168,7 @@ test pkg-5.3 {pagesetup writes header and footer references} -body {
         $doc pagesetup -defaultHeader $hId -defaultFooter $fId
         $doc paragraph "Body"
         set f [writedoc $doc]
-        set xml [zipread $f word/document.xml]
-        set ddoc [xmlparse $xml]
+        set ddoc [zipdoc $f word/document.xml]
         $ddoc selectNodesNamespaces {
             w http://schemas.openxmlformats.org/wordprocessingml/2006/main
             r http://schemas.openxmlformats.org/officeDocument/2006/relationships

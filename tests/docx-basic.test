@@ -211,8 +211,7 @@ test basic-6.3 {write sectPr is last child of body} -body {
     withDoc doc {
         $doc paragraph "Test"
         set f [writedoc $doc]
-        set xml [zipread $f word/document.xml]
-        set ddoc [xmlparse $xml]
+        set ddoc [zipdoc $f word/document.xml]
         $ddoc selectNodesNamespaces {w http://schemas.openxmlformats.org/wordprocessingml/2006/main}
         set root [$ddoc documentElement]
         set body [$root selectNodes w:body]

@@ -11,11 +11,37 @@
 #     set errors [ecma376::validate::docx /path/to/file.docx]
 #     # Returns list of error strings; empty list = valid
 #
-#   Requires: tdom 0.9.6+, Tcl 8.6.7+
+#   Requires: tdom 0.9.6+, Tcl 8.6.7+, package ooxml (for its built-in
+#   zip reader; no external unzip command needed, so this also works on
+#   Windows)
 
 package require tdom
+package require ooxml
 
 namespace eval ecma376::validate {
+    # ── Zip access via ooxml's built-in, backend independent reader ──
+
+    # List the members of the zip archive.
+    proc listEntries {zipfile} {
+        ::ooxml::ZipOpen $zipfile
+        try {
+            return [::ooxml::ZipMembers]
+        } finally {
+            ::ooxml::ZipClose
+        }
+    }
+
+    # Return the UTF-8 decoded text of a single zip member. Throws if
+    # the member does not exist (callers wrap this in catch).
+    proc readEntry {zipfile entry} {
+        ::ooxml::ZipOpen $zipfile
+        try {
+            return [encoding convertfrom utf-8 [::ooxml::ZipReadBinaryFile $entry]]
+        } finally {
+            ::ooxml::ZipClose
+        }
+    }
+
     # ── Namespace URIs (ECMA-376 §22.1, §11.3) ──────────────────
     variable ns
     array set ns {
@@ -98,13 +124,7 @@ proc ecma376::validate::docx {zipfile} {
     set docRels ""
 
     # ── Phase 1: Read zip contents ──────────────────────────────
-    set zipEntries [list]
-    if {![catch {set data [exec unzip -Z1 $zipfile]}]} {
-        foreach e [split $data \n] {
-            set e [string trim $e]
-            if {$e ne ""} { lappend zipEntries $e }
-        }
-    } else {
+    if {[catch {set zipEntries [listEntries $zipfile]}]} {
         lappend errors "FATAL: cannot list zip contents"
         return $errors
     }
@@ -126,20 +146,16 @@ proc ecma376::validate::docx {zipfile} {
     }
 
     # Read XML parts for further checks
-    if {[catch {
-        regsub -all {\[} {[Content_Types].xml} {\\[} esc
-        regsub -all {\]} $esc {\\]} esc
-        set ct [exec unzip -p $zipfile $esc]
-    }]} {
+    if {[catch {set ct [readEntry $zipfile {[Content_Types].xml}]}]} {
         lappend errors "OPC: cannot read [Content_Types].xml"
     }
-    if {[catch {set packageRels [exec unzip -p $zipfile _rels/.rels]}]} {
+    if {[catch {set packageRels [readEntry $zipfile _rels/.rels]}]} {
         lappend errors "OPC: cannot read _rels/.rels"
     }
-    if {[catch {set docRels [exec unzip -p $zipfile word/_rels/document.xml.rels]}]} {
+    if {[catch {set docRels [readEntry $zipfile word/_rels/document.xml.rels]}]} {
         lappend errors "OPC: cannot read word/_rels/document.xml.rels"
     }
-    if {[catch {set docXml [exec unzip -p $zipfile word/document.xml]}]} {
+    if {[catch {set docXml [readEntry $zipfile word/document.xml]}]} {
         lappend errors "OPC: cannot read word/document.xml"
         return $errors
     }
@@ -163,7 +179,7 @@ proc ecma376::validate::docx {zipfile} {
     # ── Phase 6: WML — Optional parts ────────────────────────────
     foreach notePart {word/footnotes.xml word/endnotes.xml} {
         if {[dict exists $parts $notePart]} {
-            if {[catch {set xml [exec unzip -p $zipfile $notePart]}]} {
+            if {[catch {set xml [readEntry $zipfile $notePart]}]} {
                 lappend errors "WML: cannot read $notePart"
             } else {
                 lappend errors {*}[validateNotes $xml $notePart]
@@ -171,12 +187,12 @@ proc ecma376::validate::docx {zipfile} {
         }
     }
     if {[dict exists $parts word/styles.xml]} {
-        if {![catch {set xml [exec unzip -p $zipfile word/styles.xml]}]} {
+        if {![catch {set xml [readEntry $zipfile word/styles.xml]}]} {
             lappend errors {*}[validateStyles $xml]
         }
     }
     if {[dict exists $parts word/settings.xml]} {
-        if {![catch {set xml [exec unzip -p $zipfile word/settings.xml]}]} {
+        if {![catch {set xml [readEntry $zipfile word/settings.xml]}]} {
             lappend errors {*}[validateSettings $xml]
         }
     }
@@ -188,7 +204,7 @@ proc ecma376::validate::docx {zipfile} {
     lappend errors {*}[validateAttributeEnums $docXml]
     foreach optPart {word/styles.xml word/settings.xml word/footnotes.xml word/endnotes.xml} {
         if {[dict exists $parts $optPart]} {
-            if {![catch {set xml [exec unzip -p $zipfile $optPart]}]} {
+            if {![catch {set xml [readEntry $zipfile $optPart]}]} {
                 lappend errors {*}[validateAttributeEnums $xml $optPart]
             }
         }
@@ -355,7 +371,7 @@ proc ecma376::validate::validateDocRels {xml parts zipfile} {
     }
 
     # Every r:id referenced in document.xml must exist in rels
-    if {![catch {set docXml [exec unzip -p $zipfile word/document.xml]}]} {
+    if {![catch {set docXml [readEntry $zipfile word/document.xml]}]} {
         if {![catch {set ddoc [dom parse $docXml]}]} {
             $ddoc selectNodesNamespaces [list \
                 w $ns(w) r $ns(r) wp $ns(wp)]

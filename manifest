@@ -1,5 +1,5 @@
-C Make\sxlsx-simple.test\sand\sxlsx-formula.test\sbackend\sindependent\sby\susing\sthe\s::ooxml::Zip*\shelpers\sinstead\sof\smounting\sthe\sarchive\sdirectly,\sso\sthe\ssuite\salso\sruns\son\splain\sTcl+tdom\swithout\stclvfs/tcllib.\sVerified\son\sTcl\s8.6.18,\s9.0.4\sand\s9.1b0.
-D 2026-07-23T17:54:22.395
+C Make\sthe\sdocx\stests\srun\swithout\sthe\sexternal\sunzip\scommand,\swhich\sis\sunavailable\son\sWindows\sand\smade\sall\szip-inspecting\sand\sECMA-validation\stests\sfail\sthere.\sThe\stest\shelpers\sziplist\sand\szipread\sand\sthe\secma376\svalidator\snow\sread\sthe\sgenerated\s.docx\spackages\sthrough\sooxml's\sbuilt-in,\sbackend\sindependent\szip\sreader\s(ZipOpen/ZipMembers/ZipReadBinaryFile/ZipReadParse/ZipClose)\sinstead\sof\sexec\sunzip.\sAdded\sa\szipdoc\shelper\sreturning\sa\sparsed\stdom\sdocument\sand\sused\sit\sin\sthe\stwo\stests\sthat\sinspect\sdocument.xml\svia\sDOM.\sVerified\son\sTcl\s8.6.18,\s9.0.4\sand\s9.1b0\smacOS.
+D 2026-07-23T19:10:05.357
 F .fossil-settings/ignore-glob 33bdb1e9e22c8e4d0253b2e6938a216b0538178bb8df9046e0e4c9f2f12ca303
 F .fossil-settings/manifest 4598ba9e1e19cdadf19aa4881b2cb5a74fe4813ceea9bfe7e2fe382904cd14fe
 F .fossil-settings/manifest.no-warn a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a
@@ -59,7 +59,7 @@ F tclconfig/README.txt 8285d9bad9933ad1ca9fd89398e7f22bea1b96dc68fb3d1536d0b3922
 F tclconfig/install-sh d5e7acec82cb30a616dc8023b6d77abf3e7109f86175f47741afe89b34d1d4f8 x
 F tclconfig/tcl.m4 24841be70516af95124d989e9b9a9fb07879fdc9cf2248c4ce6fc7aa3a5ae72b
 F tests/all.tcl 5844719246237ec493efdaa4b73f0f2493b6dec2b08f584694d8205bd3ef612f
-F tests/docx-basic.test ff84c68e247c6048d1ea146d77abd8a0de7da8646641e5046ebbbcd52dcda362
+F tests/docx-basic.test 4de2ddff81abd8ef9125e52ef4fa19ce72211eed23cb37007e1dec8eea21cef8
 F tests/docx-comments.test fec68bafcf684ccaf95beacfe3cbd24e7326929553f2b7f6b3feeb1d0df9e7e0
 F tests/docx-ecma.test 289c7986329f638556fef17c53c41d5492bcce04822f2f03fc57393e0682e3b0
 F tests/docx-features.test 1751d50ba71da756a6b8a034054578b8a7891495d93db245c2420587aa0af9a8
@@ -70,7 +70,7 @@ F tests/docx-math.test ce8b608d25b7bb915c7c13c3ffb93caf60e1ba4c1918f20cb9fdcec04
 F tests/docx-media.test 53502d3062ebf5ba5490ba2369190a688cd88a4bc68bc07639f1402dea791fca
 F tests/docx-misc.test 50f47b566380cbda7fdd5bd1fc6de43c39dc0c03ac11ad9c96a9b98620136fec
 F tests/docx-notes.test dd453b7049130a511e41823817b8be0191e660d8f637531d61305eaea2d83b79
-F tests/docx-pkg.test b15bd521ea6583f1a94fcaaa9151d282414f89689d3ac7ba480712f51c4076db
+F tests/docx-pkg.test 354cbbf89fd6df45a4bccb6d2aa9f0fd809b4e69a8f41500d37eb7e5e6f053bd
 F tests/docx-reg.test 63e4f5526ba4118ed027aababc546600bcc46d8dc31f3bd00f532d693ebb0206
 F tests/docx-settings.test 3424d30c8d565bba4b6e731ca9e26a99e712cf5ef62e7d2d2084670d5a941730
 F tests/docx-style.test 85bbf9dc14f051608d57d7cd481edf5aa469b94917ab42570136a82df6f86a5c
@@ -78,11 +78,11 @@ F tests/docx-tables.test 6b19cf08da444b765b733a5f674a89130d5f9e43d86e9c2ad922253
 F tests/docx-val.test 31a1cec94b384be18da568d72e65be456e29f8423703862b468d67d8b703a7d1
 F tests/docx-write.test 37ee5b12e64b3b255eb466790ae33d4780f2a70e2a64b85263779b1d5d43beb1
 F tests/docx.test b2527c0ab13bdd7ffee83fb937a134982d91b3f2b84bc3defcec01cf1d350023
-F tests/docx_helpers.tcl 4aecbbdafd8249f7ab850411e93b36da949407e1b575184c15a1f75d000261b6
+F tests/docx_helpers.tcl 518455fd1121d61571e0cc1312ab7b9bb88514a7c7da711ed68df930d9b8552f
 F tests/ecma376/RULES.txt 79610fa032ab1ffcda5df871d3e3adc674f9c8bc5a38ccb1915814bede07c69f
 F tests/ecma376/schema-data.tcl 6541b42eb71635234c663bb682d62b7609387d3335c52e6d3f55cc8cd7b1c248
 F tests/ecma376/shared-commonSimpleTypes.rnc 0740d07ccef634ac30d499cd06003bbf53d572b7555c7ee358357a3f05b598fc
-F tests/ecma376/validate.tcl 9fb0830c7daaf847dc712dacd597075ff1c6643f9f21a191f54e626dfe019a37
+F tests/ecma376/validate.tcl 79e7f8e5b4f04e8b6d573bea8b2fc7185981b36a01e04bd7124329f73bf36fcc
 F tests/ecma376/wml.rnc 3d3a9b90340e555ac35f5aac3406f4dbe8c8cde51f1bb399d62c0b28853ba7e0
 F tests/test_sheet1_xml_missing.xlsx 52d9c760f650bc518388b7982ff875cdff401001fd0a7f7ee1813499ab8861f8
 F tests/test_sheet1_xml_no_utf8.xlsx 72b45333998f053a4e5de86408727b76836389550876be819b49ce811faebb9a
@@ -137,8 +137,11 @@ F tools/xmltotdom.tcl 2f99796ee54518a1166e216e976e6b63ccd8a38773bf5e6821bcdd4a39
 F tools/xmltotdomnodecmd.tcl 4fcd7f81e031596d3eb380cb0c95b003457d70f10c688d4b2875ba602ed690ba x
 F uv/min-download.html 3f433be823b4caea9f81be7d618eaa05585b30129af73b728497bca29ccee847
 F uv/template-download.html e2d57ca4804a4e02a688779f9b1e4a1bebe865de508e45f68fff773a52341728
-P 2dcdf091e1149782683563fb96f21e72995656debf4130e3b24432ffddd2f79a
-R 6858d745ee9a005dc3230ea301a311f2
+P d41a4b6934848eb1fdc9e7c3cf72a97c647e6a88247c2e99a825a2c594f83338
+R 03b7cd0659c4e4d7b3460068ca3dde86
+T *branch * drop_exec_unzip
+T *sym-drop_exec_unzip *
+T -sym-trunk *
 U alex
-Z 6df588943a9d18fec6bb728b6edc734a
+Z eab0bf659b750c21a7aedcb3e5152eb2
 # Remove this line to create a well-formed Fossil manifest.

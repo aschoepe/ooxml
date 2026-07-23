@@ -1,5 +1,5 @@
-C Merge\sstevel_fixes:\sdedupe\shyperlink\srIds\sfor\sduplicate\sURLs\s(one\srelationship\sper\sunique\sURL\sper\ssheet,\scells\sreuse\sthe\srId),\sset\sthe\ssharedStrings\ssst\scount\sto\sthe\stotal\snumber\sof\sreferences\swhile\suniqueCount\sstays\sthe\sunique\sentries,\sand\smake\sthe\stests\slocale\sindependent\s(xlsx-simple\scompares\score-property\sdates\svia\sclock\sscan/format,\sxlsx-readerror\smatches\sthe\szlib-reader\sinvalid-UTF8\smessage).\sVerified\son\sTcl\s8.6.18,\s9.0.4\sand\s9.1b0\sin\sseveral\stimezones.\sThanks\sto\sSteve\sLanders.
-D 2026-07-23T17:45:57.672
+C Make\sxlsx-simple.test\sand\sxlsx-formula.test\sbackend\sindependent\sby\susing\sthe\s::ooxml::Zip*\shelpers\sinstead\sof\smounting\sthe\sarchive\sdirectly,\sso\sthe\ssuite\salso\sruns\son\splain\sTcl+tdom\swithout\stclvfs/tcllib.\sVerified\son\sTcl\s8.6.18,\s9.0.4\sand\s9.1b0.
+D 2026-07-23T17:54:22.395
 F .fossil-settings/ignore-glob 33bdb1e9e22c8e4d0253b2e6938a216b0538178bb8df9046e0e4c9f2f12ca303
 F .fossil-settings/manifest 4598ba9e1e19cdadf19aa4881b2cb5a74fe4813ceea9bfe7e2fe382904cd14fe
 F .fossil-settings/manifest.no-warn a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a
@@ -91,12 +91,12 @@ F tests/test_worksheets_xml_missing.xlsx 1ab0ee8183d26ee9a24ff3928d0dcae38dcb123
 F tests/xlsx-benchmark.test 34df7f786ddac47fc5702ef4206cb5c56f124c4099db5e22ca35e006fb2f889d
 F tests/xlsx-bigpart.test 72029bfaead7145f7ad60d0f1e8a8ff05e3b5091d9286cb1e13b14ab041664d1
 F tests/xlsx-formatcell.test d2bf52f15e81a84046970933a41f1c05073f35e65e89682f67d2eacde18e88ea
-F tests/xlsx-formula.test 8f5624d8f324bb9c26040373a201bbcb9d2565c0734c32c7c77142b4c75ce7a8
+F tests/xlsx-formula.test c00c19c236aca999c567eaf500c1b7dbd1c020cb02be44686508223bca40acd7
 F tests/xlsx-misc.test 43ef59a4de4bcc03e717470adc3d570ae74d466c7ae156ee3d6da039c711d2ce
 F tests/xlsx-namedfmts.test a256cebeef32996f0280a3071b941a961d7dbca9e709945394b4edd448655c47
 F tests/xlsx-printarea.test b786b6320be430c00225650963596bee80b66e0fcf968d261d9283fefe8648c8
 F tests/xlsx-readerror.test c638b066740f5521cc4381492fb5db8f2a3d9a09c43b294239f3ce3948b137fa
-F tests/xlsx-simple.test a81e2345a03cc16584f8f8a4cc64563a2e21ca38c7cced3f5ccbe4def6c5d5f4
+F tests/xlsx-simple.test cef1c38a4a0f5891d579fae81fef01ba5d0dcb60d4d620c056785ab5e22f3cbb
 F tests/xlsx-view.test 604e4cbee249e582d4f7335c8268e382f186a09fcd0cc32faa7ba769a20d13fd
 F tools/BUILD-PACKAGE.md bc872ea7feb65e9bd7646ebdaba4672ab6ce5c5ab49ae12e33904d24098ad72b
 F tools/archive.sh 6a12348fecee9545a649666821da016bb47b503e633605d902daa5dbfcc09a33 x
@@ -137,9 +137,8 @@ F tools/xmltotdom.tcl 2f99796ee54518a1166e216e976e6b63ccd8a38773bf5e6821bcdd4a39
 F tools/xmltotdomnodecmd.tcl 4fcd7f81e031596d3eb380cb0c95b003457d70f10c688d4b2875ba602ed690ba x
 F uv/min-download.html 3f433be823b4caea9f81be7d618eaa05585b30129af73b728497bca29ccee847
 F uv/template-download.html e2d57ca4804a4e02a688779f9b1e4a1bebe865de508e45f68fff773a52341728
-P 8f9305b374703d5698eca1f89d7ad9a7ec6ed0807da172fd3f11d30a4cdb1190 8f234f51dda7a8ab74fd09dff00e50d580029507720721b8c06fea68bae58177
-R d052064b64e65e03926105703ab4030f
-T +closed 8f234f51dda7a8ab74fd09dff00e50d580029507720721b8c06fea68bae58177
+P 2dcdf091e1149782683563fb96f21e72995656debf4130e3b24432ffddd2f79a
+R 6858d745ee9a005dc3230ea301a311f2
 U alex
-Z d7b74dfe5dadd8f3d8bfa60a09451a40
+Z 6df588943a9d18fec6bb728b6edc734a
 # Remove this line to create a well-formed Fossil manifest.

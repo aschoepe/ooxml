@@ -53,35 +53,12 @@ test SimpleExcelRead-1.4 {Read a Simple Excel Sheet2 B2} {
 } B2
 
 
-if {[package vsatisfies [package present Tcl] 9]} {
-  test MountXLSX-2.1 {Mount XLSX File} {
-    catch {zipfs  mount simple.xlsx xlsx} mnt
-  } 0
-  variable zipfs "//zipfs:/"
-} elseif {$::ooxml::zipAccessMethod eq "tcllib"} {
-  test MountXLSX-2.1 {Mount XLSX File} {
-    catch {
-      ::zipfile::decode::open simple.xlsx
-      variable zipdesc [::zipfile::decode::archive]
-    }
-  } 0
-} else {
-  test MountXLSX-2.1 {Mount XLSX File} {
-    catch {vfs::zip::Mount simple.xlsx xlsx} mnt
-  } 0
-  variable zipfs ""
-}
+test OpenXLSX-2.1 {Open XLSX File} {
+  catch {::ooxml::ZipOpen simple.xlsx}
+} 0
 
 test DocPropsApp-3.1 {Parse xlsx/docProps/app.xml} {
-  if {$::ooxml::zipAccessMethod eq "tcllib"} {
-    set doc [dom parse [encoding convertfrom utf-8\
-                            [::zipfile::decode::getfile $zipdesc docProps/app.xml]]]
-  } else {
-    set fd [open ${zipfs}xlsx/docProps/app.xml r]
-    fconfigure $fd -encoding utf-8
-    set doc [dom parse [read $fd]]
-    close $fd
-  }
+  set doc [::ooxml::ZipReadParse docProps/app.xml]
   return [set appDoc [string match domDoc* $doc]]
 } 1
 
@@ -107,16 +84,8 @@ $doc delete
 
 
 test DocPropsCore-4.1 {Parse xlsx/docProps/core.xml} {
-  if {$::ooxml::zipAccessMethod eq "tcllib"} {
-    set doc [dom parse [encoding convertfrom utf-8\
-                            [::zipfile::decode::getfile $zipdesc docProps/core.xml]]]
-  } else {
-    set fd [open ${zipfs}xlsx/docProps/core.xml r]
-    fconfigure $fd -encoding utf-8
-    set doc [dom parse [read $fd]]
-    close $fd
-  }
-  
+  set doc [::ooxml::ZipReadParse docProps/core.xml]
+
   set coreXmlNs {
     cp http://schemas.openxmlformats.org/package/2006/metadata/core-properties
     dc http://purl.org/dc/elements/1.1/
@@ -152,13 +121,7 @@ test DocPropsCore-4.5 {Check Modified By -modified} coreCheck {
 $doc delete
 
 
-if {[package vsatisfies [package present Tcl] 9]} {
-  zipfs unmount $mnt
-} elseif {$::ooxml::zipAccessMethod eq "tcllib"} {
-  ::zipfile::decode::close
-}  else {
-  vfs::zip::Unmount $mnt xlsx
-}
+::ooxml::ZipClose
 file delete -force simple.xlsx
 
 

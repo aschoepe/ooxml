@@ -141,12 +141,12 @@ test DocPropsCore-4.3 {Check Modified By -modifiedby} coreCheck {
 test DocPropsCore-4.4 {Check Modified By -created} coreCheck {
   $doc selectNodesNamespaces $coreXmlNs
   $doc selectNodes string(/cp:coreProperties/dcterms:created)
-} {2019-10-31T14:10:23Z}
+} [clock format [clock scan $cDT] -format %Y-%m-%dT%H:%M:%SZ -gmt 1]
 
 test DocPropsCore-4.5 {Check Modified By -modified} coreCheck {
   $doc selectNodesNamespaces $coreXmlNs
   $doc selectNodes string(/cp:coreProperties/dcterms:modified)
-} {2019-10-31T16:20:45Z}
+} [clock format [clock scan $mCT] -format %Y-%m-%dT%H:%M:%SZ -gmt 1]
 
 
 $doc delete

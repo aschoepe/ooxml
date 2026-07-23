@@ -3696,6 +3696,7 @@ oo::class create ooxml::xl_write {
     set count 0
     set cd {}
     
+    set sharedStringsCount 0
     foreach {n v} [array get cells] {
       if {[dict exists $v t] && [dict get $v t] eq {s} && [dict exists $v v] && [dict get $v v] ne {}} {
         set thisv [dict get $v v]
@@ -3707,6 +3708,7 @@ oo::class create ooxml::xl_write {
           set lookup($thisv) $pos
         }
         set obj(sharedStrings) 1
+        incr sharedStringsCount
         dict set cells($n) v $pos
       }
     }
@@ -3893,7 +3895,7 @@ oo::class create ooxml::xl_write {
 
       $root setAttribute xmlns $xmlns(M)
 
-      $root setAttribute count [llength $sharedStrings]
+      $root setAttribute count $sharedStringsCount
       $root setAttribute uniqueCount [llength $sharedStrings]
 
       $root appendFromScript {
@@ -4498,25 +4500,41 @@ oo::class create ooxml::xl_write {
     # set doc [dom createDocumentNS $xmlns(PR) Relationships]
     # set root [$doc documentElement]
 
+    # Pre-build cellRid map for all sheets so it persists into the sheet XML loop
+    array unset cellRid
+    for {set ws 1} {$ws <= $obj(sheets)} {incr ws} {
+      if {[array names hlinks $ws,*,*] ne {}} {
+        set hrefId 0
+        array unset urlToRid
+        foreach idx [lsort -dictionary [array names hlinks $ws,*,*]] {
+          set url [dict get $hlinks($idx) l]
+          if {![info exists urlToRid($url)]} {
+            set urlToRid($url) [incr hrefId]
+          }
+          set cellRid($idx) $urlToRid($url)
+        }
+      }
+    }
+
     for {set ws 1} {$ws <= $obj(sheets)} {incr ws} {
       if {[array names hlinks $ws,*,*] ne {}} {
         dom createDocument Relationships doc
         $doc documentElement root
-
         $root setAttribute xmlns $xmlns(PR)
 
-        set hrefId 0
-        array unset rows
+        # Write only unique URLs - reuse rId for duplicate URLs
+        array unset urlToRid
         foreach idx [lsort -dictionary [array names hlinks $ws,*,*]] {
-          lassign [split $idx ,] sheet row col
-          lappend rows($row) $col
-        }
-        foreach row [lsort -integer [array names rows]] {
-          $root appendFromScript {
-            foreach col $rows($row) {
-              set idx "$ws,$row,$col"
-              Tag_Relationship Id rId[incr hrefId] Type http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink Target [dict get $hlinks($idx) l] TargetMode External {}
-            }
+          set url [dict get $hlinks($idx) l]
+          if {![info exists urlToRid($url)]} {
+            set rid $cellRid($idx)
+            set urlToRid($url) $rid
+            set relNode [$doc createElement Relationship]
+            $relNode setAttribute Id rId$rid
+            $relNode setAttribute Type http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink
+            $relNode setAttribute Target $url
+            $relNode setAttribute TargetMode External
+            $root appendChild $relNode
           }
         }
 
@@ -4630,7 +4648,6 @@ oo::class create ooxml::xl_write {
         # hyperlinks
         if {[array names hlinks $ws,*,*] ne {}} {
           Tag_hyperlinks {
-            set hrefId 0
             array unset rows
             foreach idx [lsort -dictionary [array names hlinks $ws,*,*]] {
               lassign [split $idx ,] sheet row col
@@ -4644,7 +4661,8 @@ oo::class create ooxml::xl_write {
                 } else {
                   set tooltip {}
                 }
-                Tag_hyperlink ref [::ooxml::RowColumnToString $row,$col] r:id rId[incr hrefId] {*}$tooltip {}
+                # use canonical rId from cellRid map (shared for duplicate URLs)
+                Tag_hyperlink ref [::ooxml::RowColumnToString $row,$col] r:id rId$cellRid($idx) {*}$tooltip {}
               }
             }
           }

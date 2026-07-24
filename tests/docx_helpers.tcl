@@ -15,7 +15,7 @@ namespace eval ::docxtest {
     variable counter 0
 
     namespace export newdoc tmpfile xpath countNodes haspart \
-                     writedoc ziplist zipread xmlparse cleanup withDoc \
+                     writedoc ziplist zipread zipdoc xmlparse cleanup withDoc \
                      writeTextFile writeTinyPng
 }
 
@@ -48,32 +48,40 @@ proc ::docxtest::writedoc {doc} {
     return $f
 }
 
+# List the members of a zip archive using ooxml's built-in zip reader.
+# Backend independent (core zlib, tcllib, tclvfs or Tcl 9 zipfs) and
+# needs no external unzip command (which is unavailable on Windows).
+
 proc ::docxtest::ziplist {file} {
-    set result [list]
-    if {![catch {set data [exec unzip -Z1 $file]}]} {
-        foreach entry [split $data \n] {
-            set entry [string trim $entry]
-            if {$entry ne ""} {
-                lappend result $entry
-            }
-        }
-    } else {
-        set fd [open "|unzip -l [list $file]" r]
-        while {[gets $fd line] >= 0} {
-            if {[regexp {\d+\s+\d[\d-]+\s+\d{2}:\d{2}\s+(.+)$} $line -> name]} {
-                lappend result [string trim $name]
-            }
-        }
-        catch {close $fd}
+    ::ooxml::ZipOpen $file
+    try {
+        return [::ooxml::ZipMembers]
+    } finally {
+        ::ooxml::ZipClose
     }
-    return $result
 }
 
+# Return the (UTF-8 decoded) text of a single zip member.
+
 proc ::docxtest::zipread {file entry} {
-    # Escape glob-special chars so unzip doesn't treat them as wildcards
-    regsub -all {\[} $entry {\\[} entry
-    regsub -all {\]} $entry {\\]} entry
-    return [exec unzip -p $file $entry]
+    ::ooxml::ZipOpen $file
+    try {
+        return [encoding convertfrom utf-8 [::ooxml::ZipReadBinaryFile $entry]]
+    } finally {
+        ::ooxml::ZipClose
+    }
+}
+
+# Return a single zip member as a parsed tdom document. The caller owns
+# the returned document and must delete it.
+
+proc ::docxtest::zipdoc {file entry} {
+    ::ooxml::ZipOpen $file
+    try {
+        return [::ooxml::ZipReadParse $entry]
+    } finally {
+        ::ooxml::ZipClose
+    }
 }
 
 proc ::docxtest::xmlparse {xml} {

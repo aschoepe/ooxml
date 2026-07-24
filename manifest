@@ -1,5 +1,5 @@
-C Updated\sthe\scopyright\sholders\sin\slicense.terms:\sadded\sMiguel\sBañón\sand\sSteve\sLanders,\sextended\sthe\syears\sfor\sAlexander\sSchoepe\sand\sRolf\sAde\sand\sfixed\sthe\sspelling\sof\sHarald\sOehlmann.\sThe\slicense\sis\snow\sshipped\swith\sthe\spackages\sas\swell:\smake\srelease\sputs\sit\sinto\sthe\sbinary\sarchives\sand\smake\sinstall\sinto\sthe\spackage\sdirectory.\sTicket\s[3dd92325d5a8a3da]
-D 2026-07-24T08:38:07.237
+C Added\sthe\sdocx\sobject\smethod\stkimage\swhich\sworks\slike\sthe\simage\smethod\sbut\suses\sa\sTk\sphoto\simage\sas\ssource.\sRequires\sTK.
+D 2026-07-24T17:09:57.472
 F .fossil-settings/ignore-glob 33bdb1e9e22c8e4d0253b2e6938a216b0538178bb8df9046e0e4c9f2f12ca303
 F .fossil-settings/manifest 4598ba9e1e19cdadf19aa4881b2cb5a74fe4813ceea9bfe7e2fe382904cd14fe
 F .fossil-settings/manifest.no-warn a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a
@@ -13,7 +13,7 @@ F configure.ac 941a8fea8d0a1b266f75590f6f7271f43eeb38f6dac471007af92869f7b3bc2c
 F doc/main.css 4b090f665ce2463a4213fe7625caf13d671674e985fafa06fd7bf41cd5d92cbb
 F doc/ooxml-default.html 501e4a9e055ec2eba462c40b5882dfbd6b84a636938036898ff968a4c2381cca
 F doc/ooxml-docx-dev.md 456ae2a9c147597f7e0962b0ee15aa285093f111b870064faec31cecb54c5124
-F doc/ooxml-docx.md 315d6057306674f09bb30cb36b0391740f5a80c36d80d2e11f4a54b18af55147
+F doc/ooxml-docx.md 3700e4b3e4e9edd31cb06907d64edf80198061a7c08c023ca21949bb1ac200ee
 F doc/ooxml.md a2aa5347450770305908c564ef5a8d425b6562bee35b3f49da8bdc60a4407640
 F doc/tcl-docs.css 1864d346150f579ea5d9efaa9ca83c2078c8ed696c494f37e9f122d5f1d4350f
 F docxtest.tcl d55c5fbee8d7e3d7fcb7193578abf8d554c99f87c2d3eabc2d94b61856636f38
@@ -50,7 +50,7 @@ F helper.tcl 8c40832a9aed4ab56d777dca4aa242d36efd338a6d285650d2c6cb702e95fbf0 x
 F license.terms 568091e49226cafef5298dc5f3bbbb319ef6bf632eac4cf5caab15c2b6d5697d
 F ooxml-docx-lib.tcl 27d46e7d6f53f7026a748f9efff2d03cb0e6fe4f8fc1829556db9a9601fd2738
 F ooxml-docx-math.tcl c1eccd73c7cd71c1e800fd09caf0ab14067ea58be69687909c13c543e53c26c8
-F ooxml-docx.tcl 7bc6efa5544c2f8e8e33d00b4da259d29ed388535df69674747089bf264699c2
+F ooxml-docx.tcl 3c3147887eb48d0188a577e9ec5e35ac9e26eeab000ccd2fbdc2a33be99fb5db
 F ooxml.code-workspace d7e95db5f18683291a3c38296e5e1926aa4011244e2c953ea81f86c702cf821a
 F ooxml.tcl 37cddec7c2ca63a20d9a013227a72749544a0abf09a901f19d2aa1e221919752
 F pkgIndex.tcl.in c2fdcf3bca389bef6d9c349842f102ce228a17703dbf9691001815f7e555c43f
@@ -137,8 +137,8 @@ F tools/xmltotdom.tcl 2f99796ee54518a1166e216e976e6b63ccd8a38773bf5e6821bcdd4a39
 F tools/xmltotdomnodecmd.tcl 4fcd7f81e031596d3eb380cb0c95b003457d70f10c688d4b2875ba602ed690ba x
 F uv/min-download.html 3f433be823b4caea9f81be7d618eaa05585b30129af73b728497bca29ccee847
 F uv/template-download.html e2d57ca4804a4e02a688779f9b1e4a1bebe865de508e45f68fff773a52341728
-P ab274d0bd7fdbb9114b4ae710f0cfe7199a8a21c88069e42e7c33ae7ec0cad27
-R 696f5c2864e94d75121b00df9fb3fb22
-U alex
-Z 2186cf3d83ba7065413b479d4ceb0d2a
+P ca34a074da8557f4aea33f150f59533fcc00098d5ddf7f088ea8386bc7f7fbfe
+R 6c0c9e03f8f2d2e54e7a935c695ed6f0
+U rolf
+Z d848b27a7318c103057d8b1d8360a2d0
 # Remove this line to create a well-formed Fossil manifest.

@@ -861,6 +861,16 @@ the mark with the id *markid* inside the document.
      -wrapData, -bwMode) are also accepted — see **image** anchor
      options.
 
+**tkimage** *photo* *format* *name* *anchor|inline* *?-option value ...?*
+
+: This method requires Tk and will load it, if the package is not
+  present and available. This method works like the *image* method but
+  instead of an image file path a Tk photo image (the first argument
+  *photo*) is used as source. Additionally the *format* as Tk photo
+  type (like "png" or "jpeg") and the *name* for the image in the
+  document must be provided. See the *image* method for the other
+  arguments.
+
 **url** *text* *url* *?-option value ...?*
 
 : Append *text* to the current paragrah and make that text an

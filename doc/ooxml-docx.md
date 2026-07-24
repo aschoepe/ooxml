@@ -17,7 +17,9 @@ minimal empty document.
 
 If the last argument is an ECMA-376 Office Open XML WordprocessingML
 document (vulgo a .docx file) the inital document is a copy of this
-.docx.
+.docx. If the last argument is the empty string then the intital
+document will be the same as without template docx to start from
+argument.
 
 The object has methods to append and style content as text,
 tables, pictures or textboxes. The .docx file created by the object

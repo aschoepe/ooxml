@@ -815,22 +815,7 @@ oo::class create ooxml::docx::docx {
             set args [lrange $args 0 end-1]
             my InitFromDocx $startdocx
         } else {
-            # Create a docx from scratch
-            # Ensure that we can use our prefixes for XPath queries
-            foreach auxFile [array names staticDocx] {
-                set docs($auxFile) [dom parse $staticDocx($auxFile)]
-                $docs($auxFile) selectNodesNamespaces $prefixnslist
-            }
-            set document [dom createDocumentNS $xmlns(w) w:document]
-            set docs(word/document.xml) $document
-            $docs(word/document.xml) selectNodesNamespaces $prefixnslist
-            $document documentElement root
-            foreach ns {o m r v w10 wp wps wpg mc wp14 w14} {
-                $root setAttributeNS "" xmlns:$ns $xmlns($ns)
-            }
-            $root appendFromScript Tag_w:body
-            set body [$root firstChild]
-            my Ignorable
+            my NewDocx
         }
         my configure {*}$args
     }
@@ -1616,6 +1601,10 @@ oo::class create ooxml::docx::docx {
         my variable id
         variable ::ooxml::docx::prefixnslist
 
+        if {$docxfile eq ""} {
+            my NewDocx
+            return
+        }
         if {[catch {::ooxml::ZipOpen $docxfile} errMsg]} {
             return -code error "Cannot open '$docxfile': $errMsg"
         }
@@ -1734,6 +1723,31 @@ oo::class create ooxml::docx::docx {
         return $p
     }
 
+    method NewDocx {} {
+        my variable docs
+        my variable body
+        variable ::ooxml::docx::xmlns
+        variable ::ooxml::docx::prefixnslist
+        variable ::ooxml::docx::staticDocx
+        
+        # Create a docx from scratch
+        # Ensure that we can use our prefixes for XPath queries
+        foreach auxFile [array names staticDocx] {
+            set docs($auxFile) [dom parse $staticDocx($auxFile)]
+            $docs($auxFile) selectNodesNamespaces $prefixnslist
+        }
+        set document [dom createDocumentNS $xmlns(w) w:document]
+        set docs(word/document.xml) $document
+        $docs(word/document.xml) selectNodesNamespaces $prefixnslist
+        $document documentElement root
+        foreach ns {o m r v w10 wp wps wpg mc wp14 w14} {
+            $root setAttributeNS "" xmlns:$ns $xmlns($ns)
+        }
+        $root appendFromScript Tag_w:body
+        set body [$root firstChild]
+        my Ignorable
+    }
+    
     method NextId {domain} {
         my variable id
 

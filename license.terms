@@ -1,11 +1,13 @@
 
   ooxml - ECMA-376 Office Open XML File Formats
 
-  BSD-3
+  BSD 3-Clause License
 
-  Copyright (C) 2018-2024 Alexander Schoepe, Bochum, DE, <alx.tcl@sowaswie.de>
-  Copyright (C) 2019-2024 Rolf Ade, DE, <rolf@pointsman.de>
-  Copyright (C) 2023-2024 Harald Oehmann, DE
+  Copyright (C) 2018-2026 Alexander Schoepe, Bochum, DE, <alx.tcl@sowaswie.de>
+  Copyright (C) 2019-2026 Rolf Ade, DE, <rolf@pointsman.de>
+  Copyright (C) 2023-2024 Harald Oehlmann, DE
+  Copyright (C) 2025-2026 Miguel Bañón, ES
+  Copyright (C) 2026 Steve Landers, AU
   All rights reserved.
 
   Redistribution and use in source and binary forms, with or without modification,

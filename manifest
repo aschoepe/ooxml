@@ -1,10 +1,10 @@
-C Version-1.13.2
-D 2026-07-24T06:01:09.136
+C Updated\sthe\scopyright\sholders\sin\slicense.terms:\sadded\sMiguel\sBañón\sand\sSteve\sLanders,\sextended\sthe\syears\sfor\sAlexander\sSchoepe\sand\sRolf\sAde\sand\sfixed\sthe\sspelling\sof\sHarald\sOehlmann.\sThe\slicense\sis\snow\sshipped\swith\sthe\spackages\sas\swell:\smake\srelease\sputs\sit\sinto\sthe\sbinary\sarchives\sand\smake\sinstall\sinto\sthe\spackage\sdirectory.\sTicket\s[3dd92325d5a8a3da]
+D 2026-07-24T08:38:07.237
 F .fossil-settings/ignore-glob 33bdb1e9e22c8e4d0253b2e6938a216b0538178bb8df9046e0e4c9f2f12ca303
 F .fossil-settings/manifest 4598ba9e1e19cdadf19aa4881b2cb5a74fe4813ceea9bfe7e2fe382904cd14fe
 F .fossil-settings/manifest.no-warn a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a
 F .gitattributes 9973c70e220d7b30212ae7a21a18d04f7af8d2e7446359c6b5a0ded1a1c7d502
-F Makefile.in 8d5e0e0dca70333286cf5135a558435700773e1a9b9470fd7a740cdbfeb2fe34
+F Makefile.in 2bdff567d509f8fb749d8bf96ad046f5509d05388067f2c78bea887724eeeed1
 F README e4bda99e7ad19b37f7be2402050a1973fd19bb098ab03e9986468feb99ca83cd
 F aclocal.m4 f416a9740ff524cbf7b8eaee5298836b095a4c34d9910d3d7d988ddd776e1d27
 F claude/skills/ooxml/SKILL.md d8cdc8c3ed0b27ed2832ea56b5458b34795ee4278183ffd91c277da5530da11c
@@ -47,7 +47,7 @@ F examples/xlsx-tablelist.tcl f44af307e1e0695de63a3bfd068f5a4ed41ba3846cb3294098
 F examples/xlsx-writeRowsAutoIncr.tcl 6d6e067804218cbfa2e560aef0a1f3cd0df2b39d0ef2116fe974097bbf2ae82a x
 F examples/xlsx-writeRowsIndex.tcl 6573bf42eb166f1049a8bece29398c5210a3e3d164854b158e6e94960caf057c x
 F helper.tcl 8c40832a9aed4ab56d777dca4aa242d36efd338a6d285650d2c6cb702e95fbf0 x
-F license.terms b6f4565b9a907e09f40eeee91b6fd3cddf8923a2c43926323c2858fa274d11b6
+F license.terms 568091e49226cafef5298dc5f3bbbb319ef6bf632eac4cf5caab15c2b6d5697d
 F ooxml-docx-lib.tcl 27d46e7d6f53f7026a748f9efff2d03cb0e6fe4f8fc1829556db9a9601fd2738
 F ooxml-docx-math.tcl c1eccd73c7cd71c1e800fd09caf0ab14067ea58be69687909c13c543e53c26c8
 F ooxml-docx.tcl 7bc6efa5544c2f8e8e33d00b4da259d29ed388535df69674747089bf264699c2
@@ -99,7 +99,7 @@ F tests/xlsx-readerror.test c638b066740f5521cc4381492fb5db8f2a3d9a09c43b294239f3
 F tests/xlsx-simple.test cef1c38a4a0f5891d579fae81fef01ba5d0dcb60d4d620c056785ab5e22f3cbb
 F tests/xlsx-view.test 604e4cbee249e582d4f7335c8268e382f186a09fcd0cc32faa7ba769a20d13fd
 F tools/BUILD-PACKAGE.md bc872ea7feb65e9bd7646ebdaba4672ab6ce5c5ab49ae12e33904d24098ad72b
-F tools/archive.sh 6a12348fecee9545a649666821da016bb47b503e633605d902daa5dbfcc09a33 x
+F tools/archive.sh 9192e0599739758f7941203e09d7d0decfb551e1a50c4bd6406cf4b8ff090827 x
 F tools/createTypeCode.tcl 1ac80b06e3269290f05065e055c1a449bcb177dbf6c1acec21331a0461faba06 x
 F tools/debugging/builddiff.sh 109cbd277e478cb6949d41fbe644d72637f308f3ba665210dbcd648a3e43d476
 F tools/demo.xml 55f59231394d7d3ea6cbed36c1d6765b64df98bc7b8089c3c569fdd0331dfb91
@@ -137,11 +137,8 @@ F tools/xmltotdom.tcl 2f99796ee54518a1166e216e976e6b63ccd8a38773bf5e6821bcdd4a39
 F tools/xmltotdomnodecmd.tcl 4fcd7f81e031596d3eb380cb0c95b003457d70f10c688d4b2875ba602ed690ba x
 F uv/min-download.html 3f433be823b4caea9f81be7d618eaa05585b30129af73b728497bca29ccee847
 F uv/template-download.html e2d57ca4804a4e02a688779f9b1e4a1bebe865de508e45f68fff773a52341728
-P 1605f61a2cd30003d5de27be117393bbdb04a634129b85028cb62117b9b9490b
-R 352954b959a7d9593f1a311539c89354
-T +bgcolor * #fea5f4
-T +sym-release *
-T +sym-version-1.13.2 *
+P ab274d0bd7fdbb9114b4ae710f0cfe7199a8a21c88069e42e7c33ae7ec0cad27
+R 696f5c2864e94d75121b00df9fb3fb22
 U alex
-Z 7bd849d63dc82b898f2954d8deb9bbd5
+Z 2186cf3d83ba7065413b479d4ceb0d2a
 # Remove this line to create a well-formed Fossil manifest.

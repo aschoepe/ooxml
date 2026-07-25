@@ -3419,18 +3419,18 @@ oo::class create ooxml::docx::docx {
         return $objectId
     }
 
-    method tkimage {image format name type args} {
+    method tkimage {photo format name type args} {
         my variable binparts
 
         if {[catch {
             package require Tk
-            OptVal $args "image format type"
+            OptVal $args "tkimage photo format name type"
             if {$type ni {inline anchor}} {
                 error "invalid image type \"$type\" (expected \"inline\" or \"anchor\")"
             }
             set imagename image[my NextId image]
             append imagename .[string tolower $format]
-            set binparts(word/media/$imagename) [$image data -format $format]
+            set binparts(word/media/$imagename) [$photo data -format $format]
             set rId [my Add2Relationships image media/$imagename]
             set p [my LastParagraph 1]
             $p appendFromScript {

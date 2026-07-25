@@ -1,5 +1,5 @@
-C Added\sthe\sdocx\sobject\smethod\stkimage\swhich\sworks\slike\sthe\simage\smethod\sbut\suses\sa\sTk\sphoto\simage\sas\ssource.\sRequires\sTK.
-D 2026-07-24T17:09:57.472
+C Fixed\sthe\serror\smessage\sof\stkimage\sin\scase\sof\swrong\snr\sof\sarguments.
+D 2026-07-25T15:50:19.122
 F .fossil-settings/ignore-glob 33bdb1e9e22c8e4d0253b2e6938a216b0538178bb8df9046e0e4c9f2f12ca303
 F .fossil-settings/manifest 4598ba9e1e19cdadf19aa4881b2cb5a74fe4813ceea9bfe7e2fe382904cd14fe
 F .fossil-settings/manifest.no-warn a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a
@@ -50,7 +50,7 @@ F helper.tcl 8c40832a9aed4ab56d777dca4aa242d36efd338a6d285650d2c6cb702e95fbf0 x
 F license.terms 568091e49226cafef5298dc5f3bbbb319ef6bf632eac4cf5caab15c2b6d5697d
 F ooxml-docx-lib.tcl 27d46e7d6f53f7026a748f9efff2d03cb0e6fe4f8fc1829556db9a9601fd2738
 F ooxml-docx-math.tcl c1eccd73c7cd71c1e800fd09caf0ab14067ea58be69687909c13c543e53c26c8
-F ooxml-docx.tcl 3c3147887eb48d0188a577e9ec5e35ac9e26eeab000ccd2fbdc2a33be99fb5db
+F ooxml-docx.tcl 1be8f70fe53c34ac4fcde627da0ccbda12d94e1aa4ba0424e7b4a24acca42ca3
 F ooxml.code-workspace d7e95db5f18683291a3c38296e5e1926aa4011244e2c953ea81f86c702cf821a
 F ooxml.tcl 37cddec7c2ca63a20d9a013227a72749544a0abf09a901f19d2aa1e221919752
 F pkgIndex.tcl.in c2fdcf3bca389bef6d9c349842f102ce228a17703dbf9691001815f7e555c43f
@@ -137,8 +137,8 @@ F tools/xmltotdom.tcl 2f99796ee54518a1166e216e976e6b63ccd8a38773bf5e6821bcdd4a39
 F tools/xmltotdomnodecmd.tcl 4fcd7f81e031596d3eb380cb0c95b003457d70f10c688d4b2875ba602ed690ba x
 F uv/min-download.html 3f433be823b4caea9f81be7d618eaa05585b30129af73b728497bca29ccee847
 F uv/template-download.html e2d57ca4804a4e02a688779f9b1e4a1bebe865de508e45f68fff773a52341728
-P ca34a074da8557f4aea33f150f59533fcc00098d5ddf7f088ea8386bc7f7fbfe
-R 6c0c9e03f8f2d2e54e7a935c695ed6f0
+P ae515cb4e5ac058f08bd66dbda28f96d7f3b1ea8b75e53a76dbfad107eb02441
+R 81ab3dea113c021de7c0a4988aff346d
 U rolf
-Z d848b27a7318c103057d8b1d8360a2d0
+Z b0e5ad0ce1b8d546daa33dfda27b1167
 # Remove this line to create a well-formed Fossil manifest.

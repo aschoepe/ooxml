@@ -16,3 +16,6 @@ examples/testing.tcl
 docxtest_tmp/*
 doc/ooxml-docx.*
 doc/ooxml.*
+.claude
+ANNOUNCE
+CLAUDE.md

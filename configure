@@ -675,6 +675,8 @@ SHELL'
 ac_subst_files=''
 ac_user_opts='
 enable_option_checking
+enable_shared
+enable_threads
 with_tcl
 with_tcl8
 '
@@ -1299,6 +1301,13 @@ if test -n "$ac_init_help"; then
      short | recursive ) echo "Configuration of ooxml 1.13.2:";;
    esac
   cat <<\_ACEOF
+
+Optional Features:
+  --disable-option-checking  ignore unrecognized --enable/--with options
+  --disable-FEATURE       do not include FEATURE (same as --enable-FEATURE=no)
+  --enable-FEATURE[=ARG]  include FEATURE [ARG=yes]
+  --enable-shared         ignored, pure-Tcl package
+  --enable-threads        ignored, pure-Tcl package
 
 Optional Packages:
   --with-PACKAGE[=ARG]    use PACKAGE [ARG=yes]
@@ -2449,6 +2458,25 @@ printf '%s\n' "$tcl_cv_sys_version" >&6; }
 
 
 
+
+
+#--------------------------------------------------------------------
+# Pure-Tcl package: accept and ignore the usual binary-extension
+# options so shared configure invocations (e.g. a central build
+# script passing --enable-shared) do not warn about them.
+#--------------------------------------------------------------------
+
+# Check whether --enable-shared was given.
+if test ${enable_shared+y}
+then :
+  enableval=$enable_shared;
+fi
+
+# Check whether --enable-threads was given.
+if test ${enable_threads+y}
+then :
+  enableval=$enable_threads;
+fi
 
 
 #--------------------------------------------------------------------

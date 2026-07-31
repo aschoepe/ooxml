@@ -36,6 +36,19 @@ TEA_INIT()
 AC_CONFIG_AUX_DIR(tclconfig)
 
 #--------------------------------------------------------------------
+# Pure-Tcl package: accept and ignore the usual binary-extension
+# options so shared configure invocations (e.g. a central build
+# script passing --enable-shared) do not warn about them.
+#--------------------------------------------------------------------
+
+AC_ARG_ENABLE([shared],
+    [AS_HELP_STRING([--enable-shared],[ignored, pure-Tcl package])],
+    [], [])
+AC_ARG_ENABLE([threads],
+    [AS_HELP_STRING([--enable-threads],[ignored, pure-Tcl package])],
+    [], [])
+
+#--------------------------------------------------------------------
 # Load the tclConfig.sh file
 #--------------------------------------------------------------------
 

@@ -943,7 +943,7 @@ oo::class create ooxml::docx::docx {
 
         # Find the maximum numeric part of any existing rId in this relationships part
         set nr 0
-        foreach rel [$relsRoot childNodes] {
+        foreach rel [$relsRoot selectNodes *] {
             set id [$rel @Id ""]
             if {[regexp {^rId([0-9]+)$} $id -> n]} {
                 if {$n > $nr} { set nr $n }

@@ -1,5 +1,5 @@
-C Support\sbuilding\soutside\sthe\ssource\sdirectory\sand\signore\sbinary-extension\sconfigure\soptions
-D 2026-07-31T17:13:39.818
+C Because\sof\sthe\slack\sof\srespecting\sof\sxml:space\sprior\sto\sthe\sunreleased\stDOM\strunk\s-keepEmpties\sis\sused\sto\sparse\sthe\sxml\sparts\sof\sa\sdocx\sto\spreserve\swhite\sspace\sonly\sw:t\selements.\sThough\stis\sof\scourse\spreserve\swhite\sspace\sonly\stext\snodes\sotherwise\salso\sand\sthere\sa\sversions\sof\skind\sof\smain\sstream\sword\sprocessors\sout\sthere\swhich\screate\sxml\sdocx\sparts\swith\sunnecessary\swhite\sspace.\sTherefor\scarefully\sselect\sonly\sthe\selement\schild\snodes,\snot\severy\schild.
+D 2026-08-18T23:26:15.024
 F .fossil-settings/ignore-glob e1a3510aa843404650467170a7c3abcc9ef006e2c62fbe8fbe121f31f00b2368
 F .fossil-settings/manifest 4598ba9e1e19cdadf19aa4881b2cb5a74fe4813ceea9bfe7e2fe382904cd14fe
 F .fossil-settings/manifest.no-warn a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a
@@ -50,7 +50,7 @@ F helper.tcl 8c40832a9aed4ab56d777dca4aa242d36efd338a6d285650d2c6cb702e95fbf0 x
 F license.terms 568091e49226cafef5298dc5f3bbbb319ef6bf632eac4cf5caab15c2b6d5697d
 F ooxml-docx-lib.tcl 27d46e7d6f53f7026a748f9efff2d03cb0e6fe4f8fc1829556db9a9601fd2738
 F ooxml-docx-math.tcl c1eccd73c7cd71c1e800fd09caf0ab14067ea58be69687909c13c543e53c26c8
-F ooxml-docx.tcl 1be8f70fe53c34ac4fcde627da0ccbda12d94e1aa4ba0424e7b4a24acca42ca3
+F ooxml-docx.tcl f265c64b86629d783f3ccbae4610b5557a99f04e646609e5309436f0af8d697a
 F ooxml.code-workspace d7e95db5f18683291a3c38296e5e1926aa4011244e2c953ea81f86c702cf821a
 F ooxml.tcl 37cddec7c2ca63a20d9a013227a72749544a0abf09a901f19d2aa1e221919752
 F pkgIndex.tcl.in c2fdcf3bca389bef6d9c349842f102ce228a17703dbf9691001815f7e555c43f
@@ -137,9 +137,8 @@ F tools/xmltotdom.tcl 2f99796ee54518a1166e216e976e6b63ccd8a38773bf5e6821bcdd4a39
 F tools/xmltotdomnodecmd.tcl 4fcd7f81e031596d3eb380cb0c95b003457d70f10c688d4b2875ba602ed690ba x
 F uv/min-download.html 3f433be823b4caea9f81be7d618eaa05585b30129af73b728497bca29ccee847
 F uv/template-download.html e2d57ca4804a4e02a688779f9b1e4a1bebe865de508e45f68fff773a52341728
-P 383f1d2cfe1fa435e9fb500cd1f8bb8153fc1f0dc447536040646ff1b88298bd 92d14ec2afea28ae9dfb2a092252a84572d3459e02e18499eb0d3712060aaa54
-R aa19754223d204114d1d33981b7c86c9
-T +closed 92d14ec2afea28ae9dfb2a092252a84572d3459e02e18499eb0d3712060aaa54
-U alex
-Z b7b7f9bc0a2ee18020ed4e3899748f9c
+P 46b02fe02d036f4361ca67590d93ffa23823a19fedcfe55fc5fa99d517c54558
+R e7799d06b1feecfe7846263d5e4e5268
+U rolf
+Z dcb9ac1770e733ad9195edf48d17adef
 # Remove this line to create a well-formed Fossil manifest.
